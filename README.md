@@ -1,10 +1,7 @@
 # Geometry-Aware Policy Learning for Continuous Guidewire Navigation
 
-**Research companion repository** for the manuscript **“Geometry-Aware Policy Learning for Continuous Guidewire Navigation from Offline Robotic Demonstrations.”**
+> **Repository status — pre-release.** This repository currently contains manuscript-aligned documentation, aggregate results, hyperparameter configurations, and independently written reference utilities. The **original experimental training/rollout code, model checkpoints, and approved demonstration data are not yet available here**.
 
-> **Repository status — pre-release.** This repository currently contains manuscript-aligned documentation, aggregate results, hyperparameter configurations, and independently written reference utilities. The **original experimental training/rollout code, model checkpoints, and approved demonstration data are not yet available here**. Consequently, the reported experiments **cannot yet be reproduced end-to-end from this repository**.
-
-![Graphical abstract](assets/graphical_abstract.png)
 
 ## Overview
 
@@ -60,37 +57,6 @@ The principal experiments use a **2D image-mask rollout**, not a biomechanical s
 
 **Data availability:** The original dataset is **not included** in this initial repository. A curated subset and implementation resources are being prepared for release subject to applicable sharing restrictions. See [`docs/DATA_SCHEMA.md`](docs/DATA_SCHEMA.md) and [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md).
 
-## Main results
-
-**Navigation Success Rate (NSR, %), mean ± standard deviation over three distinct starting positions, using the selected checkpoint/seed.**
-
-| Offline RL method | REA (Target 1) | RIA (Target 2) |
-|---|---:|---:|
-| CRR | 88.67 ± 11.02 | 93.33 ± 2.89 |
-| TD3+BC | 87.67 ± 2.52 | 98.33 ± 2.89 |
-| **IQL** | **98.33 ± 2.89** | **98.33 ± 2.89** |
-| CQL | 93.33 ± 2.89 | 98.33 ± 2.89 |
-| ReBRAC | 91.67 ± 2.89 | 84.67 ± 1.39 |
-
-IQL has the highest reported NSR for REA; on RIA, **IQL, TD3+BC, and CQL are tied** at the same reported NSR. The manuscript also evaluates behavior cloning, an analytic tangent-following classical controller, two-channel observations, reward-component removal, global-action ablations, varied starts, and within-phantom branch transfer. The classical controller is an important reference baseline and obtains **100.00 ± 0.00% NSR** for both targets under the tested image-based conditions; the study does **not** claim that ORL outperforms that controller.
-
-Detailed reported aggregate metrics (distance-to-goal, distance-to-path, NSR, rollout steps) are in [`results/main_targets.csv`](results/main_targets.csv) and [`results/README.md`](results/README.md). These are **transcriptions of manuscript tables**, not newly generated experimental outputs.
-
-### Interpreting NSR
-
-NSR combines **mean distance to the intended path** and **final distance to the target** using the study's specified piecewise scoring rules. It is **not a binary trial-success percentage**. Distinguish the post-rollout NSR definition from (i) the **training reward**, including the Equation 9 goal bonus, and (ii) the **rollout termination criteria**. The first-hit goal reward uses a **4.2-pixel tolerance**; principal evaluation rollouts terminate when the target is reached or the maximum **250-step horizon** is reached, as specified in the manuscript.
-
-## Training and checkpoint selection
-
-- **Five algorithms × two targets × three random seeds = 30 training runs.**
-- **Each seed was trained for 200,000 steps:** an initial 150,000-step phase followed by 50,000 additional steps.
-- Checkpoints were saved every **10,000 steps** (**20 checkpoints per seed**).
-- Checkpoints were compared on evaluation-set **target attainment, centerline adherence, and final distance to goal**, to select the best-performing checkpoint and corresponding seed.
-- The selected policies were evaluated from **three distinct initial guidewire positions**, with mean ± SD reported across those rollouts.
-
-**Runtime reporting:** Manuscript Table 3 reports **measured training times for the initial 150,000 steps**. It does **not** report measured durations for the complete 200,000-step runs. No extrapolated runtime should be presented as a measured result.
-
-Reported algorithm-specific settings are documented in [`configs/hyperparameters_from_appendix.json`](configs/hyperparameters_from_appendix.json). The Appendix contains **eight configurations**: five Target-1 configurations, plus three target-specific variations for IQL, CQL, and ReBRAC. CRR and TD3+BC retain the same reported hyperparameters across targets.
 
 ## Repository contents
 
@@ -108,27 +74,6 @@ geometry-aware-guidewire-navigation/
 ├── src/gapl/                 # Independently written reference utilities
 └── tests/                    # Unit tests for those reference utilities
 ```
-
-## Try the available reference utilities
-
-The **currently included utilities** use the Python standard library. They are useful for inspecting geometric action transformations and the reported scoring formulation, but **are not the original implementation used to generate the paper's rollouts**.
-
-From the repository root on macOS/Linux:
-
-```bash
-PYTHONPATH=src python -m unittest discover -s tests -v
-PYTHONPATH=src python scripts/verify_reported_results.py
-```
-
-On Windows PowerShell:
-
-```powershell
-$env:PYTHONPATH = "src"
-python -m unittest discover -s tests -v
-python scripts/verify_reported_results.py
-```
-
-**Full training and evaluation commands will be documented only when the original implementation and its validated dependencies are released.** No unverified `train.py` or `evaluate.py` command is advertised here.
 
 ## Limitations and responsible interpretation
 
