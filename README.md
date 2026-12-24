@@ -102,9 +102,3 @@ If this repository informs your work, cite the associated manuscript:
 > Akinyemi, T. O., Omisore, O. M., Duan, W., et al. **Geometry-Aware Policy Learning for Continuous Guidewire Navigation from Offline Robotic Demonstrations.** *Manuscript under revision.*
 
 Publication details and DOI will be added when available. Machine-readable citation metadata are in [`CITATION.cff`](CITATION.cff).
-
-## License and contributions
-
-**No open-source license has yet been assigned.** Do not assume that the code, demonstration data, trained weights, or video materials may be redistributed without permission. Release scope and an appropriate license will be decided with the authors and relevant institutions. For now, use this repository as a **private collaboration and documentation workspace**.
-
-Contributions, issues, and external pull requests will be enabled once the release scope and maintenance policy are agreed.
